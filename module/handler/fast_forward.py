@@ -43,31 +43,15 @@ CLEAR_MODE.add_state('off', check_button=CLEAR_MODE_TITLE, click_button=CLEAR_MO
 class SwitchAutoSearch(Switch):
     def get(self, main):
         title = None
+        # JP main stages (normal and hard) and some event stages use LevelStageInfoView.
         if main.appear(AUTO_SEARCH_TITLE, offset=(20, 20)):
             title = AUTO_SEARCH_TITLE
-        # [JP] has different character spacing in hard mode and normal mode
         if not title:
+            # Grouped JP event stages (e.g. A1/C1) use LevelInfoSPUI.
             if main.appear(AUTO_SEARCH_TITLE2, offset=(20, 20)):
                 title = AUTO_SEARCH_TITLE2
         # [JP] Some dialogs render this title against a slightly different background,
         # dropping both templates above below threshold
-        if not title:
-            if main.appear(AUTO_SEARCH_TITLE3, offset=(20, 20)):
-                title = AUTO_SEARCH_TITLE3
-        # [JP] Some MAP_PREPARATION dialogs (observed on a Hard mode stage) render this
-        # title against yet another slightly different background
-        if not title:
-            if main.appear(AUTO_SEARCH_TITLE4, offset=(20, 20)):
-                title = AUTO_SEARCH_TITLE4
-        # [JP] Some event stage-entry dialogs render this title over a dark
-        # rounded-panel background, dropping all 4 templates above below threshold
-        if not title:
-            if main.appear(AUTO_SEARCH_TITLE5, offset=(20, 20)):
-                title = AUTO_SEARCH_TITLE5
-        # [JP] Text rendering changed in the 2026.11.05 client, dropping all 5 templates above to <0.78
-        if not title:
-            if main.appear(AUTO_SEARCH_TITLE6, offset=(20, 20)):
-                title = AUTO_SEARCH_TITLE6
         if not title:
             return 'unknown'
         # find check area to the right of title
