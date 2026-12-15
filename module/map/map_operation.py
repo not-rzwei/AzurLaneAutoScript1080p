@@ -247,6 +247,9 @@ class MapOperation(MysteryHandler, FleetPreparation, Retirement, FastForwardHand
                     if hasattr(self, 'is_combat_loading') and self.is_combat_loading():
                         logger.warning('Entered map with is_combat_loading appeared')
                         break
+                    if hasattr(self, 'is_combat_executing') and self.is_combat_executing():
+                        logger.warning('Entered map with is_combat_executing appeared')
+                        break
                 else:
                     if hasattr(self, 'is_combat_loading') and self.is_combat_loading():
                         # Game skipped straight into combat without ever showing the
@@ -259,6 +262,9 @@ class MapOperation(MysteryHandler, FleetPreparation, Retirement, FastForwardHand
                         logger.warning('Entered map with is_combat_loading appeared, '
                                        'treating as auto search')
                         self.map_is_auto_search = True
+                        break
+                    if hasattr(self, 'is_combat_executing') and self.is_combat_executing():
+                        logger.warning('Entered map with is_combat_executing appeared')
                         break
                     if self.handle_in_map_with_enemy_searching():
                         # self.handle_map_after_combat_story()
